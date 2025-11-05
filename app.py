@@ -25,7 +25,12 @@ print("✅ CLIP model loaded successfully")
 # -------------------
 class ImageItem(BaseModel):
     id: str
-    image_url: str
+    image_url: str | None = None
+    title: str | None = None
+    description: str | None = None
+    email: str | None = None
+    location: str | None = None
+    createdAt: str | None = None
 
 class ImageMatchRequest(BaseModel):
     new_item: ImageItem
@@ -90,9 +95,14 @@ async def image_match(request: ImageMatchRequest):
             "match_found": True,
             "matched_item": {
                 "id": matched_item.id,
-                "image_url": matched_item.image_url,
+                "title": matched_item.title,
+                "description": matched_item.description,
+                "imageUrl": matched_item.image_url,
+                "email": matched_item.email,
+                "location": matched_item.location,
+                "createdAt": matched_item.createdAt,
                 "similarity_score": best_score,
-            },
+    },
         }
 
     return {"match_found": False}
