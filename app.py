@@ -35,7 +35,6 @@ class ImageMatchRequest(BaseModel):
 # 🔹 Helper Function
 # -------------------
 def get_image_embedding(image_url: str):
-    """Download an image and return its CLIP embedding"""
     try:
         response = requests.get(image_url, timeout=10)
         response.raise_for_status()
@@ -45,9 +44,10 @@ def get_image_embedding(image_url: str):
         return None
 
     with torch.no_grad():
-        inputs = processor(images=image, return_tensors="pt")
+        inputs = processor(images=image, return_tensors="pt", padding=True)
         image_features = model.get_image_features(**inputs)
-        embedding = image_features.squeeze().numpy()
+        embedding = image_features.squeeze().float().numpy()
+
     return embedding
 
 # -------------------
