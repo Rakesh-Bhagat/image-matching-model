@@ -1,8 +1,9 @@
 fastapi
-uvicorn
+uvicorn[standard]
 pydantic
-torch
-transformers
-Pillow
-scikit-learn
 requests
+pillow
+torch==2.1.0
+transformers==4.36.2
+scikit-learn
+numpy
