@@ -49,7 +49,7 @@ def get_image_embedding(image_url: str):
         return None
 
     with torch.no_grad():
-        inputs = processor(images=image, return_tensors="pt", padding=True)
+        inputs = processor(images=image, return_tensors="pt")
         image_features = model.get_image_features(**inputs)
         embedding = image_features.squeeze().float().numpy()
 
